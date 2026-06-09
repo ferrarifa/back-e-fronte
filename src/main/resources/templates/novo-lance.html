@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Enviar Lance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/editais">Sistema de Licitações</a>
+            <a href="/logout" class="btn btn-outline-danger btn-sm">Sair</a>
+        </div>
+    </nav>
+
+    <div class="container d-flex justify-content-center">
+        <div class="card shadow-sm w-100" style="max-width: 500px;">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Enviar Proposta de Lance</h5>
+            </div>
+            
+            <div class="card-body text-center">
+                <p class="text-muted mb-4">Você está enviando um lance para o edital selecionado.</p>
+
+                <form th:action="@{/lances/novo(idEdital=${idEdital})}" th:object="${lance}" method="post">
+                    
+                    <div class="mb-4 text-start">
+                        <label class="form-label fw-bold">Valor do Lance (R$)</label>
+                        <input type="number" step="0.01" th:field="*{valor}" class="form-control form-control-lg text-center" placeholder="0.00" required>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/editais" class="btn btn-secondary">Voltar</a>
+                        <button type="submit" class="btn btn-success px-4">Confirmar Lance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

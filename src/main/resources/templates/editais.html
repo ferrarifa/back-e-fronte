@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Portal de Licitações</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+    <body class="bg-light">
+
+        <nav class="navbar navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="#">Sistema de Licitações</a>
+                <a href="/logout" class="btn btn-outline-danger btn-sm">Sair</a>
+            </div>
+        </nav>
+
+        <div class="container">
+
+            <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+            <div th:if="${mensagemSucesso}" class="alert alert-success" th:text="${mensagemSucesso}"></div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3>Editais Disponíveis</h3>
+                <a href="/editais/novo" class="btn btn-primary">+ Novo Edital</a>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Descrição</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="edital : ${editais}">
+                                <td th:text="${edital.id}">1</td>
+                                <td class="fw-bold" th:text="${edital.titulo}">Notebooks</td>
+                                <td th:text="${edital.descricao}">Descrição do edital...</td>
+                                <td>
+                                    <span class="badge bg-success" th:if="${edital.status == 'ABERTO'}" th:text="${edital.status}">ABERTO</span>
+                                    <span class="badge bg-secondary" th:if="${edital.status != 'ABERTO'}" th:text="${edital.status}">FECHADO</span>
+                                </td>
+                                <td>
+                                    <a th:href="@{/lances/novo(idEdital=${edital.id})}" class="btn btn-sm btn-outline-success">Dar Lance</a></td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(editais)}">
+                                <td colspan="5" class="text-center py-4">Nenhum edital encontrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
